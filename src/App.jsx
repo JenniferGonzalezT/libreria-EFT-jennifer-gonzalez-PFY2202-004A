@@ -6,6 +6,8 @@ import Spinner from './components/Spinner';
 import MensajeError from './components/MensajeError';
 import { rutasApp } from './routes/routes.config';
 
+// React exige un componente de clase con getDerivedStateFromError para capturar
+// fallos inesperados al renderizar o cargar vistas diferidas sin tumbar el layout.
 class ErrorBoundaryVistas extends Component {
   constructor(props) {
     super(props);

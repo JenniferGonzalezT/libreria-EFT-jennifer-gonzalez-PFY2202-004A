@@ -30,6 +30,7 @@ export default function CatalogoPorGenero() {
   const [busqueda, setBusqueda] = useState('');
   const [paginaActual, setPaginaActual] = useState(1);
 
+  // Conserva GENEROS_RESPALDO si /api/generos falla o retorna una lista vacía.
   useEffect(() => {
     let activo = true;
     const base =
@@ -45,9 +46,7 @@ export default function CatalogoPorGenero() {
           setGeneros(data);
         }
       })
-      .catch(() => {
-        // Conserva GENEROS_RESPALDO si no hay respuesta del endpoint
-      });
+      .catch(() => {});
 
     return () => {
       activo = false;
@@ -83,6 +82,7 @@ export default function CatalogoPorGenero() {
     1,
     Math.ceil(totalLibros / MAX_LIBROS_POR_GENERO),
   );
+  // Evita que paginaActual supere totalPaginas al cambiar de filtro o búsqueda.
   const paginaSegura = Math.min(paginaActual, totalPaginas);
 
   const librosPagina = useMemo(() => {

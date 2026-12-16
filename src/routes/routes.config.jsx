@@ -1,3 +1,5 @@
+// Este archivo exporta un arreglo de configuración en lugar de un componente React;
+// se desactiva la regla de Fast Refresh solo aquí para mantener las rutas centralizadas.
 /* eslint-disable react-refresh/only-export-components */
 import { lazy } from 'react';
 

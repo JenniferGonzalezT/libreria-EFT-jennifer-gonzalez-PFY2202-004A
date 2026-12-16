@@ -23,6 +23,7 @@ export default function Navbar() {
         </Link>
 
         <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-sm sm:text-base">
+          {/* `end` evita que Inicio quede marcado como activo al navegar a otras rutas */}
           <NavLink
             to="/"
             end

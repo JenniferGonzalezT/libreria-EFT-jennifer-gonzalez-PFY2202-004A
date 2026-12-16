@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
+// Resuelve la ruta de API respetando base URLs en subdirectorios o entornos de prueba.
 function obtenerUrlApi(rutaRelativa) {
   const base =
     (typeof window !== 'undefined' && window.__APP_BASE_URL__) ||

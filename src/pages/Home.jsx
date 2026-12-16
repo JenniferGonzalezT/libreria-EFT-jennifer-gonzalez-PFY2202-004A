@@ -1,4 +1,29 @@
-import { Link } from 'react-router';
+import AccesoVistaCard from '../components/AccesoVistaCard';
+
+const ACCESOS_PRINCIPALES = [
+  {
+    id: 'prestamos',
+    titulo: 'Usuarios y Libros Prestados',
+    descripcion:
+      'Revisa qué usuarios tienen libros en préstamo, junto con título, autor, ISBN y fechas de préstamo y devolución.',
+    ruta: '/prestamos',
+    textoBoton: 'Ver préstamos por usuario',
+    colorBorde: 'border-t-color-primario',
+    testIdCard: 'acceso-prestamos',
+    testIdBoton: 'btn-ir-prestamos',
+  },
+  {
+    id: 'catalogo',
+    titulo: 'Catálogo por Género',
+    descripcion:
+      'Filtra libros por género literario y consulta copias disponibles, prestadas y prestatarios actuales.',
+    ruta: '/catalogo',
+    textoBoton: 'Explorar catálogo por género',
+    colorBorde: 'border-t-color-secundario',
+    testIdCard: 'acceso-catalogo',
+    testIdBoton: 'btn-ir-catalogo',
+  },
+];
 
 export default function Home() {
   return (
@@ -16,45 +41,9 @@ export default function Home() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <article data-testid="acceso-prestamos" className="card-base border-t-4 border-t-color-primario flex flex-col justify-between">
-          <div>
-            <h2 className="text-2xl font-serif font-bold text-color-oscuro mb-2">
-              Usuarios y Libros Prestados
-            </h2>
-            <p className="text-stone-600 text-sm sm:text-base mb-6">
-              Revisa qué usuarios tienen libros en préstamo, junto con título, autor, ISBN y fechas de préstamo y devolución.
-            </p>
-          </div>
-          <div>
-            <Link
-              to="/prestamos"
-              data-testid="btn-ir-prestamos"
-              className="btn-primario inline-block"
-            >
-              Ver préstamos por usuario
-            </Link>
-          </div>
-        </article>
-
-        <article data-testid="acceso-catalogo" className="card-base border-t-4 border-t-color-secundario flex flex-col justify-between">
-          <div>
-            <h2 className="text-2xl font-serif font-bold text-color-oscuro mb-2">
-              Catálogo por Género
-            </h2>
-            <p className="text-stone-600 text-sm sm:text-base mb-6">
-              Filtra libros por género literario y consulta copias disponibles, prestadas y prestatarios actuales.
-            </p>
-          </div>
-          <div>
-            <Link
-              to="/catalogo"
-              data-testid="btn-ir-catalogo"
-              className="btn-primario inline-block"
-            >
-              Explorar catálogo por género
-            </Link>
-          </div>
-        </article>
+        {ACCESOS_PRINCIPALES.map((acceso) => (
+          <AccesoVistaCard key={acceso.id} {...acceso} />
+        ))}
       </div>
     </section>
   );

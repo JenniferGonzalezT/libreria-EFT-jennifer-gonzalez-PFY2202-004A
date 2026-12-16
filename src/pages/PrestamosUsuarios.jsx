@@ -16,6 +16,7 @@ export default function PrestamosUsuarios() {
   );
   const [busqueda, setBusqueda] = useState('');
 
+  // Solo consulta en el primer montaje ('idle') para reutilizar lo ya cargado en Redux.
   useEffect(() => {
     if (estado === 'idle') {
       dispatch(fetchUsuariosConPrestamos());

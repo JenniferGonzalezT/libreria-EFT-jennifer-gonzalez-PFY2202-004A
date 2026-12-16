@@ -15,6 +15,7 @@ module.exports = {
     '!src/main.jsx',
     '!src/mocks/**',
     '!src/setupTests.js',
+    '!src/test-utils/**',
     '!src/**/*.test.{js,jsx}',
   ],
   coverageReporters: ['text', 'lcov', 'html'],
