@@ -35,7 +35,7 @@ export default function MensajeError({
             className="btn-secundario" 
             data-testid="link-volver-inicio"
           >
-            Ir a préstamos
+            Ir al inicio
           </Link>
         )}
       </div>

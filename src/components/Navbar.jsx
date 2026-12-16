@@ -26,6 +26,13 @@ export default function Navbar() {
           <NavLink 
             to="/" end 
             className={obtenerClaseEnlace} 
+            data-testid="nav-inicio"
+          >
+            Inicio
+          </NavLink>
+          <NavLink 
+            to="/prestamos" 
+            className={obtenerClaseEnlace} 
             data-testid="nav-prestamos"
           >
             Préstamos por Usuario
