@@ -28,6 +28,6 @@ body {
   }
 
   .select-form {
-    @apply mt-1 block w-full appearance-none rounded-lg border border-stone-300 bg-white pl-3 pr-9 py-2 text-sm text-color-oscuro shadow-sm focus:border-color-primario focus:outline-none focus:ring-2 focus:ring-color-secundario/40 transition-colors cursor-pointer;
+    @apply block w-full rounded-xl border border-stone-300 bg-white pl-3.5 pr-9 py-2.5 text-sm text-color-oscuro shadow-sm focus:border-color-secundario focus:outline-none focus:ring-2 focus:ring-color-secundario/30 transition-all cursor-pointer;
   }
 }

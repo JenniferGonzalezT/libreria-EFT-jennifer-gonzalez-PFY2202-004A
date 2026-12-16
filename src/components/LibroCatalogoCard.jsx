@@ -17,7 +17,8 @@ export default function LibroCatalogoCard({ libro }) {
         </div>
 
         <p className="text-sm text-stone-600 mb-1">
-          Autor: <span className="font-medium text-color-oscuro">{libro.autor}</span>
+          Autor:{' '}
+          <span className="font-medium text-color-oscuro">{libro.autor}</span>
         </p>
         <p className="text-xs text-stone-500 mb-4">
           ISBN: <span className="font-mono">{libro.isbn}</span>
@@ -65,16 +66,19 @@ export default function LibroCatalogoCard({ libro }) {
             data-testid={`libro-prestatarios-${libro.id}`}
             className="space-y-1.5"
           >
-            {prestatarios.map((prestatario) => (
+            {prestatarios.map((prestatario, idx) => (
               <li
-                key={prestatario.id}
+                key={
+                  prestatario.id ||
+                  `${prestatario.nombre}-${prestatario.fechaDevolucion}-${idx}`
+                }
                 className="text-xs bg-stone-50 border border-stone-200/80 rounded-md px-2.5 py-1.5 flex items-center justify-between gap-2"
               >
                 <span className="font-medium text-color-oscuro">
                   {prestatario.nombre}
                 </span>
                 <span className="text-[11px] text-stone-500 whitespace-nowrap">
-                  Dev: {prestatario.fechaDevolucion}
+                  Dev: {prestatario.fechaDevolucion || '—'}
                 </span>
               </li>
             ))}

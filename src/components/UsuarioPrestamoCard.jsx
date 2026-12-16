@@ -23,7 +23,8 @@ export default function UsuarioPrestamoCard({ usuario }) {
             data-testid={`usuario-total-prestamos-${usuario.id}`}
             className="badge-estado bg-color-primario/10 text-color-primario whitespace-nowrap"
           >
-            {prestamos.length} {prestamos.length === 1 ? 'préstamo' : 'préstamos'}
+            {prestamos.length}{' '}
+            {prestamos.length === 1 ? 'préstamo' : 'préstamos'}
           </span>
         </div>
 
@@ -51,17 +52,22 @@ export default function UsuarioPrestamoCard({ usuario }) {
                     {libro.titulo || 'Título no disponible'}
                   </p>
                   <p className="text-xs sm:text-sm text-stone-600 mt-0.5">
-                    Autor: <span className="font-medium text-color-oscuro">{libro.autor || '—'}</span>
+                    Autor:{' '}
+                    <span className="font-medium text-color-oscuro">
+                      {libro.autor || '—'}
+                    </span>
                   </p>
                   <p className="text-xs text-stone-500 mt-0.5">
                     ISBN: <span className="font-mono">{libro.isbn || '—'}</span>
                   </p>
                   <div className="mt-2.5 pt-2 border-t border-stone-200 flex flex-wrap gap-x-4 gap-y-1 text-xs text-stone-700">
                     <span>
-                      <strong>Préstamo:</strong> {prestamo.fechaPrestamo}
+                      <strong>Préstamo:</strong>{' '}
+                      {prestamo.fechaPrestamo || '—'}
                     </span>
                     <span>
-                      <strong>Devolución:</strong> {prestamo.fechaDevolucion}
+                      <strong>Devolución:</strong>{' '}
+                      {prestamo.fechaDevolucion || '—'}
                     </span>
                   </div>
                 </li>

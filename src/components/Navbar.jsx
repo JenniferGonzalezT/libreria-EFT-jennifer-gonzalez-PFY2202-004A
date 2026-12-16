@@ -22,24 +22,25 @@ export default function Navbar() {
           <span>Lecturas para Todos</span>
         </Link>
 
-        <div className="flex items-center gap-6 text-sm sm:text-base">
-          <NavLink 
-            to="/" end 
-            className={obtenerClaseEnlace} 
+        <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-sm sm:text-base">
+          <NavLink
+            to="/"
+            end
+            className={obtenerClaseEnlace}
             data-testid="nav-inicio"
           >
             Inicio
           </NavLink>
-          <NavLink 
-            to="/prestamos" 
-            className={obtenerClaseEnlace} 
+          <NavLink
+            to="/prestamos"
+            className={obtenerClaseEnlace}
             data-testid="nav-prestamos"
           >
             Préstamos por Usuario
           </NavLink>
-          <NavLink 
-            to="/catalogo" 
-            className={obtenerClaseEnlace} 
+          <NavLink
+            to="/catalogo"
+            className={obtenerClaseEnlace}
             data-testid="nav-catalogo"
           >
             Catálogo por Género

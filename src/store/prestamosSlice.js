@@ -53,7 +53,7 @@ const initialState = {
   usuariosPrestamos: [],
   estado: 'idle', // 'idle' | 'loading' | 'succeeded' | 'failed'
   error: null,
-  generoSeleccionado: 'ficcion',
+  generoSeleccionado: '',
 };
 
 const prestamosSlice = createSlice({

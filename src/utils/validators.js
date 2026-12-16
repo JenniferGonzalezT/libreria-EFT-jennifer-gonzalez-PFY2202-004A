@@ -1,9 +1,42 @@
-function esTextoNoVacio(valor) {
+export function esTextoNoVacio(valor) {
   return typeof valor === 'string' && valor.trim().length > 0;
 }
 
-function esEnteroNoNegativo(valor) {
+export function esEnteroNoNegativo(valor) {
   return typeof valor === 'number' && Number.isInteger(valor) && valor >= 0;
+}
+
+export function esLibroMockValido(libro) {
+  return Boolean(
+    libro &&
+      typeof libro === 'object' &&
+      esTextoNoVacio(libro.id) &&
+      esTextoNoVacio(libro.titulo) &&
+      esTextoNoVacio(libro.autor) &&
+      esTextoNoVacio(libro.isbn) &&
+      esEnteroNoNegativo(libro.copiasTotales),
+  );
+}
+
+export function esUsuarioMockValido(usuario) {
+  return Boolean(
+    usuario &&
+      typeof usuario === 'object' &&
+      esTextoNoVacio(usuario.id) &&
+      esTextoNoVacio(usuario.nombre),
+  );
+}
+
+export function esPrestamoMockValido(prestamo, usuariosValidosMap, librosValidosMap) {
+  return Boolean(
+    prestamo &&
+      typeof prestamo === 'object' &&
+      esTextoNoVacio(prestamo.id) &&
+      esTextoNoVacio(prestamo.fechaPrestamo) &&
+      esTextoNoVacio(prestamo.fechaDevolucion) &&
+      usuariosValidosMap?.has(prestamo.usuarioId) &&
+      librosValidosMap?.has(prestamo.libroId),
+  );
 }
 
 export function esPrestatarioValido(prestatario) {
