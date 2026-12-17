@@ -22,13 +22,23 @@ async function enableMocking() {
 
   const { worker } = await import('./mocks/browser');
 
-  return worker.start({
+  const registro = await worker.start({
     serviceWorker: {
       url: `${import.meta.env.BASE_URL}mockServiceWorker.js`,
       options: { scope: import.meta.env.BASE_URL },
     },
     onUnhandledRequest: 'warn',
   });
+
+  if (
+    typeof window !== 'undefined' &&
+    (import.meta.env.DEV || import.meta.env.VITE_E2E === 'true')
+  ) {
+    const { graphql, HttpResponse } = await import('msw');
+    window.msw = { worker, graphql, HttpResponse };
+  }
+
+  return registro;
 }
 
 enableMocking()
