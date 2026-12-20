@@ -50,10 +50,7 @@ libreria/
 ├── cypress/
 │   ├── e2e/
 │   │   └── lecturas.cy.js               # 6 pruebas E2E de flujos completos con MSW (REST + GraphQL)
-│   ├── fixtures/
-│   │   └── example.json                 # Datos de ejemplo generados por Cypress
 │   └── support/
-│       ├── commands.js                  # Comandos personalizados de Cypress
 │       └── e2e.js                       # Soporte global y reset de handlers MSW tras cada prueba
 ├── docs/
 │   ├── 01-pag-Home.png                  # Captura página de inicio
