@@ -56,9 +56,19 @@ libreria/
 │       ├── commands.js                  # Comandos personalizados de Cypress
 │       └── e2e.js                       # Soporte global y reset de handlers MSW tras cada prueba
 ├── docs/
-│   ├── cobertura-jest.png               # Captura del reporte de cobertura de Jest
-│   ├── linting.png                      # Captura de validación sin errores con ESLint
-│   └── pruebas-cypress.png              # Captura de ejecución de pruebas E2E en Cypress
+│   ├── 01-pag-Home.png                  # Captura página de inicio
+│   ├── 02-pag-Prestamos.png             # Captura página de usuarios registrados y sus préstamos con filtros
+│   ├── 03-pag-Prestamos-Busqueda-Exitosa.png         # Captura de préstamos de búsqueda con resultados
+│   ├── 04-pag-Prestamos-Busqueda-SinResultados.png   # Captura de préstamos de búsqueda sin resultados
+│   ├── 05-pag-Catalogo.png              # Captura página de catálogo por género con filtros y paginación
+│   ├── 06-pag-Catalogo-Paginacion.png   # Captura de paginación en catálogo (10 máx)
+│   ├── 07-pag-NotFound.png              # Captura de página no encontrada
+│   ├── 08-resp-Mobile.png               # Captura la responsividad en dispositivos móviles
+│   ├── 09-resp-Tablet.png               # Captura la responsividad en tablet
+│   ├── 10-resp-Laptop.png               # Captura la responsividad en laptop
+│   ├── 11-test-Cobertura-jest.png       # Captura del reporte de cobertura de Jest
+│   ├── 12-test-Pruebas-cypress.png      # Captura de ejecución de pruebas E2E en Cypress
+│   └── 13-test-Linting.png              # Captura de validación sin errores con ESLint
 ├── public/
 │   └── mockServiceWorker.js             # Service Worker generado por MSW
 ├── src/
@@ -145,7 +155,7 @@ npm run test:coverage
 | Ramas (Branch) | 90.20 % | 90 % |
 
 #### Captura `npm run test:coverage`:
-![Reporte de cobertura con Jest](docs/cobertura-jest.png)
+![Reporte de cobertura con Jest](docs/11-test-Cobertura-jest.png)
 
 
 ### 2. Pruebas End-to-End (E2E) con Cypress
@@ -189,7 +199,7 @@ npm run cy:e2e
 ```
 
 #### Captura `npm run cy:e2e`:
-![Ejecución de pruebas E2E con Cypress](docs/pruebas-cypress.png)
+![Ejecución de pruebas E2E con Cypress](docs/12-test-Pruebas-cypress.png)
 
 
 ### 3. Linting (ESLint)
@@ -199,7 +209,7 @@ npm run lint
 ```
 
 #### Captura `npm run lint`:
-![Ejecución de Linting](docs/linting.png)
+![Ejecución de Linting](docs/13-test-Linting.png)
 
 
 ## ⚙️ Instrucciones de Instalación y Ejecución
